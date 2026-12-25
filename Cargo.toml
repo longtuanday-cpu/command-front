@@ -1,0 +1,23 @@
+[package]
+name = "command-frontline"
+version = "1.0.0"
+edition = "2021"
+description = "A small 3D real-time strategy game built with Bevy"
+license = "MIT"
+
+[lib]
+name = "command_frontline"
+crate-type = ["lib", "cdylib"]
+
+[dependencies]
+bevy = "0.18"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+strip = true
