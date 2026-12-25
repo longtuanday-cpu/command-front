@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.commandfrontline'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "io.github.commandfrontline"
+        minSdk 31
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+        externalNativeBuild {
+            cmake { arguments "-DANDROID_STL=c++_shared" }
+        }
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    // Thư viện giả để Gradle đóng kèm libc++_shared.so (theo ví dụ của Bevy).
+    externalNativeBuild {
+        cmake { path "CMakeLists.txt" }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures { prefab true }
+    packagingOptions {
+        exclude 'lib/*/libdummy.so'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.games:games-activity:2.0.2'
+}
